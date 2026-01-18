@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Garage Registration</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #050505;
+            /* Main page background image */
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+                              url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(0, 251, 255, 0.2);
+            overflow: hidden;
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Top Header Image */
+        .header-image {
+            width: 100%;
+            height: 200px;
+            background-image: url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&q=80&w=800');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 4px solid #00fbff;
+        }
+
+        .form-content {
+            padding: 30px;
+            position: relative;
+            /* Faded car watermark background */
+            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            font-size: 28px;
+            text-shadow: 0 0 10px #00fbff;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #00fbff;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        /* Input Styles */
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.9); /* High contrast for black text */
+            border: 2px solid transparent;
+            border-radius: 10px;
+            color: #000;
+            font-size: 15px;
+            font-weight: 600;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        /* BLACK PLACEHOLDER */
+        input::placeholder, textarea::placeholder {
+            color: #000000 !important;
+            opacity: 0.7;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            background: #ffffff;
+            border-color: #ff0055;
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .row > div { flex: 1; }
+
+        /* Submit Button */
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #00fbff, #0088ff);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 18px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0, 251, 255, 0.4);
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px #00fbff;
+            background: #fff;
+            color: #000;
+        }
+
+        @media (max-width: 600px) {
+            .row { flex-direction: column; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header-image"></div>
+
+    <div class="form-content">
+        <h2>Garage Registration</h2>
+
+        <form action="Register" method="POST">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name" placeholder="EX: JOHN DOE" required>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>Phone</label>
+                    <input type="number" name="phone_num" placeholder="555-0123" required>
+                </div>
+                <div class="input-group">
+                    <label>Appointment Date</label>
+                    <input type="date" name="service_date" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>Vehicle Make</label>
+                    <input type="text" name="car_make" placeholder="EX: BMW" required>
+                </div>
+                <div class="input-group">
+                    <label>Vehicle Model.Model</label>
+                    <input type="text" name="car_model" placeholder="EX: M4 COMPETITION" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Requested Service</label>
+                <select name="service_type" required>
+                    <option value="" disabled selected>SELECT A PACKAGE</option>
+                    <option value="full_service">Full Performance Service</option>
+                    <option value="tuning">Engine ECU Remapping</option>
+                    <option value="brakes">Brake System Upgrade</option>
+                    <option value="custom">Custom Modification</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Service Notes</label>
+                <textarea name="notes" rows="3" placeholder="LIST ANY SPECIFIC ISSUES OR UPGRADES..."></textarea>
+            </div>
+
+            <button type="submit">Book My Slot</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
